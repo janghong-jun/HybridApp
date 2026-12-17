@@ -48,10 +48,10 @@ pnpm 11+ `minimumReleaseAge` → `pnpm-workspace.yaml`에 `minimumReleaseAge: 0`
 
 ## CI / 배포 (워크플로 2개)
 
-| 파일 | 언제 | 하는 일 |
-|------|------|--------|
-| **`ci.yml`** | PR + `main` push | ESLint, Prettier, `pnpm build`(앱), `pnpm build:pages`(Pages) — **배포는 안 함** |
-| **`deploy-pages.yml`** | `main` push 만 | `build:pages` 후 **https://janghong-jun.github.io/HybridApp/** 에 배포 |
+| 파일                   | 언제             | 하는 일                                                                          |
+| ---------------------- | ---------------- | -------------------------------------------------------------------------------- |
+| **`ci.yml`**           | PR + `main` push | ESLint, Prettier, `pnpm build`(앱), `pnpm build:pages`(Pages) — **배포는 안 함** |
+| **`deploy-pages.yml`** | `main` push 만   | `build:pages` 후 **https://janghong-jun.github.io/HybridApp/** 에 배포           |
 
 **둘 다 두는 이유:** CI는 PR에서도 돌아가야 하고, Pages 배포는 `pages: write` 권한·`github-pages` 환경이 따로 필요해서 분리하는 게 일반적입니다. 하나로 합칠 수는 있지만 역할이 섞입니다.
 

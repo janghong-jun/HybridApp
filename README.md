@@ -118,6 +118,8 @@ pnpm build:pages           # Pages용
 
 APK 반영: `pnpm cap:sync` 또는 `pnpm android:reinstall` 후 기기에 재설치.
 
+Gradle 빌드 JDK: Android Studio **JBR(21+)** 를 우선합니다. 터미널 `JAVA_HOME`이 **JDK 17 등 21 미만**이면 `Unsupported class file major version 69` 같은 오류가 날 수 있으니, `JAVA_HOME`을 끄거나 JDK 21 이상으로 맞추세요. (`android/build.gradle` AGP **8.7.2**, Gradle **9.7.1** — Routine Challenger Android와 동일 계열)
+
 ## 디스플레이 컷아웃 (노치 미사용)
 
 앱 콘텐츠는 **상태바 아래**에서만 그려지며, 노치·펀치홀 영역으로 확장하지 않습니다.

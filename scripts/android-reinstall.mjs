@@ -70,20 +70,42 @@ function resolveAdb() {
   return 'adb'
 }
 
+function getJavaMajor(javaHome) {
+  const javaBin = path.join(javaHome, 'bin', isWin ? 'java.exe' : 'java')
+  try {
+    const out = execSync(`"${javaBin}" -version 2>&1`, {
+      encoding: 'utf8',
+      shell: true,
+    })
+    const match = out.match(/version "(\d+)/)
+    return match ? Number(match[1]) : 0
+  } catch {
+    return 0
+  }
+}
+
 function resolveJavaHome() {
-  if (
+  const studio = STUDIO_JBR_CANDIDATES.find((candidate) =>
+    existsSync(path.join(candidate, 'bin', isWin ? 'java.exe' : 'java')),
+  )
+
+  const fromEnv =
     process.env.JAVA_HOME &&
     existsSync(
       path.join(process.env.JAVA_HOME, 'bin', isWin ? 'java.exe' : 'java'),
     )
-  ) {
-    return process.env.JAVA_HOME
+      ? process.env.JAVA_HOME
+      : null
+
+  // JDK 21 미만(또는 구버전 JAVA_HOME)이면 AGP/Gradle 로드 실패 가능 → Studio JBR 우선
+  if (fromEnv && getJavaMajor(fromEnv) >= 21) {
+    return fromEnv
   }
-  for (const candidate of STUDIO_JBR_CANDIDATES) {
-    const javaBin = path.join(candidate, 'bin', isWin ? 'java.exe' : 'java')
-    if (existsSync(javaBin)) {
-      return candidate
-    }
+  if (studio) {
+    return studio
+  }
+  if (fromEnv) {
+    return fromEnv
   }
   return null
 }

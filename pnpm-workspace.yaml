@@ -1,0 +1,5 @@
+packages:
+  - .
+
+# pnpm 11+ 기본값(1440분) 때문에 방금 올라온 transitive 패키지가 막힐 수 있음
+minimumReleaseAge: 0

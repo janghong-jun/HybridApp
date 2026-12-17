@@ -1,0 +1,31 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Dependencies & build
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor
+.idea
+.DS_Store
+*.suo
+*.sw?
+
+# VS Code (tasks/extensions는 커밋)
+.vscode/*
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# Android / Capacitor (android/.gitignore 와 중복 일부)
+android/.gradle/
+android/**/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/
+
+# OS
+Thumbs.db

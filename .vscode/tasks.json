@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "android:reinstall",
+      "type": "shell",
+      "command": "pnpm run android:reinstall",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "android:uninstall",
+      "type": "shell",
+      "command": "pnpm run android:uninstall",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "cap:sync",
+      "type": "shell",
+      "command": "pnpm run cap:sync",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

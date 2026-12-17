@@ -18,8 +18,9 @@ const config: CapacitorConfig = {
     LocalNotifications: {
       smallIcon: 'ic_stat_routine_challenger',
     },
+    // 스플래시 타이밍은 MainActivity(Android 12 API)가 담당. Capacitor 런치 스플래시는 끔.
     SplashScreen: {
-      launchAutoHide: false,
+      launchShowDuration: 0,
     },
   },
 }

@@ -136,7 +136,7 @@ Gradle 빌드 JDK: Android Studio **JBR(21+)** 를 우선합니다. 터미널 `J
 Android 리소스는 **Routine Challenger** `apps/capacitor/android` 와 맞춰 두었습니다.
 
 - **런처:** `res/drawable/ic_launcher_*`, `mipmap-anydpi-v26/ic_launcher*.xml` (벡터 적응형 아이콘)
-- **스플래시:** Android 12 `Theme.SplashScreen` + `splash_brand_animated` 등 drawable·anim, `MainActivity`에서 최소 3초·페이드 아웃
+- **스플래시:** Android 12 `Theme.SplashScreen` + `splash_brand_animated` 등 drawable·anim, `MainActivity`에서 최소 3초·페이드 아웃. Capacitor 플러그인은 `launchShowDuration: 0`(WebView 그리기 차단 방지). `launchAutoHide: false`만 두고 `SplashScreen.hide()`를 호출하지 않으면 스플래시 후 빈 화면이 됩니다.
 - **알림 작은 아이콘:** `ic_stat_routine_challenger` (`capacitor.config.ts` → `LocalNotifications.smallIcon`)
 
 `cap sync`가 예전 Capacitor 기본 `drawable-*dpi/splash.png` 를 다시 넣을 수 있습니다. 네이티브 스플래시만 쓸 때는 해당 PNG 폴더를 지우고 `:app:clean` 후 다시 빌드하세요. 아이콘 링크 오류가 나면 `:app:clean` 후 `assembleDebug`를 시도합니다.

@@ -11,12 +11,18 @@ importers:
       '@capacitor/android':
         specifier: 8.7.1
         version: 8.7.1(@capacitor/core@8.7.1)
+      '@capacitor/app':
+        specifier: ^8.1.2
+        version: 8.1.2(@capacitor/core@8.7.1)
       '@capacitor/cli':
         specifier: 8.7.1
         version: 8.7.1
       '@capacitor/core':
         specifier: 8.7.1
         version: 8.7.1
+      '@capacitor/local-notifications':
+        specifier: ^8.3.1
+        version: 8.3.1(@capacitor/core@8.7.1)
       '@capacitor/splash-screen':
         specifier: ^8.0.2
         version: 8.0.2(@capacitor/core@8.7.1)
@@ -153,6 +159,11 @@ packages:
     peerDependencies:
       '@capacitor/core': ^8.7.0
 
+  '@capacitor/app@8.1.2':
+    resolution: {integrity: sha512-uKBlsrXH0IdvUn69e/KKYbZ32A06pcrUdG8LWuZ/6y33YMXZXLEEdNSwl+jKS/SrsTWqnePs8EqSWaiQM3mUGA==}
+    peerDependencies:
+      '@capacitor/core': '>=8.0.0'
+
   '@capacitor/cli@8.7.1':
     resolution: {integrity: sha512-IhwtNxlLSV4b0fvIxjyslDzTBVuhJ6ocZ65x1ROURNW7l7emQeZlEkcrr/6d+xG4iwej4ddget7m9PJOdFIISA==}
     engines: {node: '>=22.0.0'}
@@ -160,6 +171,11 @@ packages:
 
   '@capacitor/core@8.7.1':
     resolution: {integrity: sha512-ysrJo4CG4ympkKotvSWLR1y/mDdJArUcIApVQcULGHWAc06fWwXK66kSFght9q/6Nmcdfr8yTzVn/tu2U9iMZQ==}
+
+  '@capacitor/local-notifications@8.3.1':
+    resolution: {integrity: sha512-F7zu/+p/mIR958YP4axOkeI5hBKRaXDyYjbNPrAil2wWfd7OxScPSTvP9t85NpQ0eULVRu0/sntoxOg6ck477A==}
+    peerDependencies:
+      '@capacitor/core': '>=8.0.0'
 
   '@capacitor/splash-screen@8.0.2':
     resolution: {integrity: sha512-0C6rYScr13WfAE9nPl4ScOQynmjFv9NT3Th+RZkD4ezYHmER6mcl1/lDYsv7jg3Rj3FOvLrlTlmNkUrr83kZzQ==}
@@ -1546,6 +1562,10 @@ snapshots:
     dependencies:
       '@capacitor/core': 8.7.1
 
+  '@capacitor/app@8.1.2(@capacitor/core@8.7.1)':
+    dependencies:
+      '@capacitor/core': 8.7.1
+
   '@capacitor/cli@8.7.1':
     dependencies:
       '@ionic/cli-framework-output': 2.2.8
@@ -1572,6 +1592,10 @@ snapshots:
   '@capacitor/core@8.7.1':
     dependencies:
       tslib: 2.9.1
+
+  '@capacitor/local-notifications@8.3.1(@capacitor/core@8.7.1)':
+    dependencies:
+      '@capacitor/core': 8.7.1
 
   '@capacitor/splash-screen@8.0.2(@capacitor/core@8.7.1)':
     dependencies:

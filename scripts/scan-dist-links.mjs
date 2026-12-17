@@ -51,6 +51,8 @@ for (const file of htmlFiles) {
 if (warns === 0) {
   console.log(`[scan-dist-links] OK: ${htmlFiles.length}개 HTML`)
 } else {
-  console.log(`[scan-dist-links] ${warns}건 경고 → HTML 수정 후 dist 재복사 + pnpm sync`)
+  console.log(
+    `[scan-dist-links] ${warns}건 경고 → HTML 수정 후 dist 재복사 + pnpm sync`,
+  )
   process.exit(1)
 }

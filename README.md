@@ -104,6 +104,20 @@ pnpm build:pages           # Pages용
 | `ci.yml` | PR, `main` push | lint, format, 앱·Pages 빌드 검증 |
 | `deploy-pages.yml` | `main` push | Pages 배포 |
 
+## Routine Challenger 앱 패턴 (로컬 알림·뒤로가기)
+
+[Routine Challenger](https://github.com/janghong-jun/RoutineChallenger)의 Android WebView 패턴을 이식했습니다. **서버 푸시(FCM)는 없고** `@capacitor/local-notifications` 로컬 알림만 사용합니다.
+
+| 기능 | 구현 |
+| ---- | ---- |
+| 알림·권한 | `src/lib/localNotifications.ts`, `useLocalNotifications`, `NotificationSheet` |
+| 앱 알림 설정 열기 | `NotificationSettingsPlugin.java` |
+| 뒤로가기 | `nativeBack` 스택 + `MainActivity` → `window.__hybridNativeBack()` |
+| 오버레이 닫기 | `useOverlayBack` (모달·알림 시트) |
+| 두 번 눌러 종료 | 네이티브 토스트 + `useNativeBackButton` (JS 보조) |
+
+APK 반영: `pnpm cap:sync` 또는 `pnpm android:reinstall` 후 기기에 재설치.
+
 ## 디스플레이 컷아웃 (노치 미사용)
 
 앱 콘텐츠는 **상태바 아래**에서만 그려지며, 노치·펀치홀 영역으로 확장하지 않습니다.

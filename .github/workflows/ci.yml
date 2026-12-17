@@ -1,3 +1,4 @@
+# PR·push 품질 검사 (배포 없음)
 name: CI
 
 on:
@@ -34,5 +35,8 @@ jobs:
       - name: Prettier
         run: pnpm format:check
 
-      - name: Typecheck & Vite build
+      - name: Typecheck & Vite build (Capacitor, base ./)
         run: pnpm build
+
+      - name: Vite build (GitHub Pages, base /HybridApp/)
+        run: pnpm build:pages

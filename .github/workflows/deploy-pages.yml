@@ -1,3 +1,4 @@
+# main push 시 GitHub Pages 배포 (검사는 ci.yml 에서 수행)
 name: Deploy GitHub Pages
 
 on:

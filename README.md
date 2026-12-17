@@ -31,9 +31,25 @@ pnpm android:apk        # debug APK만 생성 (기기 불필요)
 **Capacitor 8.7** (Node 22). Capacitor 9 CLI는 Node 24+ 필요.  
 pnpm 11+ `minimumReleaseAge` → `pnpm-workspace.yaml`에 `minimumReleaseAge: 0` 설정됨.
 
+## 웹 미리보기 (GitHub Pages)
+
+배포 URL: **https://janghong-jun.github.io/HybridApp/**
+
+1. GitHub 저장소 → **Settings → Pages → Build and deployment → Source: GitHub Actions**
+2. `main`에 push 하면 `deploy-pages.yml`이 `dist`를 배포합니다.
+3. 로컬에서 Pages와 동일 경로로 보려면:
+   ```bash
+   pnpm build:pages
+   pnpm preview
+   ```
+   브라우저에서 표시된 주소 + `/HybridApp/` 로 접속합니다.
+
+앱(Capacitor) 빌드는 `pnpm build` (`base: './'`) — Pages용 `build:pages`와 분리되어 있습니다.
+
 ## CI
 
-`.github/workflows/ci.yml` — push/PR 시 `lint`, `format:check`, `build`.
+`.github/workflows/ci.yml` — push/PR 시 `lint`, `format:check`, `build`.  
+`.github/workflows/deploy-pages.yml` — `main` push 시 GitHub Pages 배포.
 
 ## Git
 

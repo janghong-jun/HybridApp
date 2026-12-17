@@ -4,8 +4,15 @@ const config: CapacitorConfig = {
   appId: 'com.example.hybridapp',
   appName: 'HybridApp',
   webDir: 'dist',
+  // 앱 내 정적 HTML: https://localhost/{path} — 외부/구형 http 링크도 WebView에서 열리게
+  server: {
+    androidScheme: 'https',
+    hostname: 'localhost',
+    cleartext: true,
+    allowNavigation: ['localhost', '127.0.0.1'],
+  },
   android: {
-    allowMixedContent: false,
+    allowMixedContent: true,
   },
   plugins: {
     SplashScreen: {

@@ -1,15 +1,17 @@
 import { Capacitor } from '@capacitor/core'
 import { StatusBar, Style } from '@capacitor/status-bar'
+import { HEADER_BAR_COLOR } from '../theme/shell'
 
-/** 네이티브 셸에서만: 상태바·엣지 투 엣지 기본 설정 */
+/** 네이티브: 상태바 아래부터 WebView, 상태표시줄 색 = 헤더 */
 export async function initNativeShell(): Promise<void> {
   if (!Capacitor.isNativePlatform()) return
 
   try {
-    await StatusBar.setOverlaysWebView({ overlay: true })
+    await StatusBar.setOverlaysWebView({ overlay: false })
     await StatusBar.setStyle({ style: Style.Dark })
+    await StatusBar.setBackgroundColor({ color: HEADER_BAR_COLOR })
   } catch {
-    // 웹 프리뷰 등에서 플러그인 미지원 시 무시
+    // 플러그인 미지원 환경 무시
   }
 }
 

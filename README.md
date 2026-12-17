@@ -60,6 +60,24 @@ pnpm cap:sync            # tsc + vite build + dist → android/.../assets/public
 
 Studio만 쓸 때: **`cap:sync` → Run**. 화면이 안 바뀌면 에뮬에서 앱 삭제 후 다시 Run.
 
+#### 다른 프로젝트 `dist` 를 앱에 넣기
+
+1. 다른 프로젝트를 **`base: './'`** 로 빌드
+2. 빌드 결과 **안쪽 내용**을 이 repo의 `dist/` 에 복사 (`dist/dist` 중첩 주의)
+3. **`pnpm sync` 만** 실행 (`pnpm cap:sync` / `android:*` 는 이 repo 를 다시 빌드함)
+4. `pnpm verify:dist` 또는 `node scripts/verify-dist.mjs worklist/worklist.html`
+5. 앱 **삭제 후 재설치** (WebView 캐시)
+
+**`https://localhost/...` + Webpage not available**  
+→ 앱 assets 에 해당 HTML 이 없을 때 (`pnpm sync` 후 `android/.../assets/public/` 확인).
+
+**링크 클릭해도 이동 안 됨**
+
+1. `pnpm scan:dist-links` — `http://localhost`, `target="_blank"` 등 경고 확인  
+2. HTML 링크는 **상대 경로** (`./other.html`, `../index.html`) — 앱은 `https://localhost` 기준  
+3. 설정 반영: `capacitor.config.ts` (`allowMixedContent`, `server.cleartext`) 후 **`pnpm sync`** · 앱 재설치  
+4. 이동할 **`.html` 파일이 dist에 포함**돼 있는지 확인 (빌드 누락)
+
 ### 3. GitHub Pages (브라우저 배포)
 
 **https://janghong-jun.github.io/HybridApp/**
@@ -86,12 +104,16 @@ pnpm build:pages           # Pages용
 | `ci.yml` | PR, `main` push | lint, format, 앱·Pages 빌드 검증 |
 | `deploy-pages.yml` | `main` push | Pages 배포 |
 
-## 노치 (safe area)
+## 디스플레이 컷아웃 (노치 미사용)
 
-- `index.html`: `viewport-fit=cover`
-- `src/index.css`: `pt-safe`, `pb-safe` 등
-- `android/.../values-v28/styles.xml`: display cutout `shortEdges`
-- `@capacitor/status-bar`: `src/lib/native.ts`
+앱 콘텐츠는 **상태바 아래**에서만 그려지며, 노치·펀치홀 영역으로 확장하지 않습니다.
+
+- `values-v28/styles.xml`: `windowLayoutInDisplayCutoutMode` = **never**
+- `MainActivity`: `WindowCompat.setDecorFitsSystemWindows(true)`
+- `src/lib/native.ts`: `StatusBar.setOverlaysWebView(false)`
+- `index.html`: `viewport-fit=cover` 없음 (WebView가 시스템 인셋 처리)
+
+검증: `pnpm android:verify-cutout` (설정 정적 검사 + 기기 연결 시 앱 기동)
 
 ## 환경
 

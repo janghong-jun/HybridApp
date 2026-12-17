@@ -9,8 +9,8 @@ function App() {
   }, [])
 
   return (
-    <div className="flex min-h-screen-safe flex-col">
-      <header className="border-b border-white/10 bg-slate-900/80 px-safe pt-safe backdrop-blur">
+    <div className="flex min-h-full flex-col">
+      <header className="border-b border-white/10 bg-slate-900 px-4">
         <div className="mx-auto flex max-w-lg items-center justify-between px-4 py-3">
           <span className="text-sm font-medium text-violet-300">Hybrid</span>
           <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-slate-400">
@@ -24,8 +24,8 @@ function App() {
           테스트야
         </h1>
         <p className="max-w-sm text-sm leading-relaxed text-slate-400">
-          빌드 결과물이 앱에 번들되어 별도 도메인 없이 동작합니다. 헤더는 노치
-          영역을 피하도록 safe-area 클래스를 사용합니다.
+          빌드 결과물이 앱에 번들되어 별도 도메인 없이 동작합니다. Android에서는
+          상태바 아래부터 표시됩니다 (컷아웃 미사용).
         </p>
         <button
           type="button"
@@ -37,7 +37,7 @@ function App() {
       </main>
 
       <footer className="pb-safe text-center text-xs text-slate-500">
-        <p className="py-4">하단 safe-area (홈 인디케이터) 대응</p>
+        <p className="py-4">하단 시스템 영역 여백</p>
       </footer>
     </div>
   )

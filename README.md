@@ -1,68 +1,100 @@
-# Hybrid App
+# HybridApp
 
-**Vite + React + Tailwind** UI를 **Capacitor**로 Android 앱에 번들합니다. 저장소 루트가 프로젝트 전체입니다 (`web/` 하위 폴더 없음).
+React로 UI를 만들고, 빌드 결과를 **Capacitor**가 Android 앱 안(WebView)에 넣는 하이브리드 프로젝트입니다.
 
-## 요구 사항
+- **웹:** Vite + React + TypeScript + Tailwind (`src/`)
+- **앱:** Capacitor Android (`android/`)
+- **저장소:** [github.com/janghong-jun/HybridApp](https://github.com/janghong-jun/HybridApp)
 
-- Node **22+**
-- pnpm
-- Android 개발: Android Studio, SDK (`android/local.properties`는 Git 제외)
+## 폴더 구조
 
-## 명령어
+```
+.
+├── src/                 # React UI
+├── public/
+├── android/             # Android Studio 프로젝트 (Capacitor)
+├── scripts/             # adb / Gradle 보조 스크립트
+├── dist/                # 웹 빌드 산출물 (git 제외)
+├── capacitor.config.ts
+└── package.json
+```
+
+## 시작하기
 
 ```bash
 pnpm install
-pnpm dev              # 브라우저 개발
-pnpm build
-pnpm lint
-pnpm format:check
-pnpm cap:sync           # build + assets 복사
-pnpm android            # Android Studio 열기
-pnpm android:reinstall  # sync + 삭제 + APK 빌드 + adb install (에뮬 켠 채 유지)
-pnpm android:apk        # debug APK만 생성 (기기 불필요)
+pnpm dev                 # http://localhost:5173
 ```
 
-## 노치
+## 개발 흐름
 
-`index.html` (`viewport-fit=cover`), `src/index.css` (safe-area 유틸), `android/.../values-v28/styles.xml` (`shortEdges`).
-
-## Node / Capacitor
-
-**Capacitor 8.7** (Node 22). Capacitor 9 CLI는 Node 24+ 필요.  
-pnpm 11+ `minimumReleaseAge` → `pnpm-workspace.yaml`에 `minimumReleaseAge: 0` 설정됨.
-
-## 웹 미리보기 (GitHub Pages)
-
-배포 URL: **https://janghong-jun.github.io/HybridApp/**
-
-1. GitHub 저장소 → **Settings → Pages → Build and deployment → Source: GitHub Actions**
-2. `main`에 push 하면 `deploy-pages.yml`이 `dist`를 배포합니다.
-3. 로컬에서 Pages와 동일 경로로 보려면:
-   ```bash
-   pnpm build:pages
-   pnpm preview
-   ```
-   브라우저에서 표시된 주소 + `/HybridApp/` 로 접속합니다.
-
-앱(Capacitor) 빌드는 `pnpm build` (`base: './'`) — Pages용 `build:pages`와 분리되어 있습니다.
-
-## CI / 배포 (워크플로 2개)
-
-| 파일                   | 언제             | 하는 일                                                                          |
-| ---------------------- | ---------------- | -------------------------------------------------------------------------------- |
-| **`ci.yml`**           | PR + `main` push | ESLint, Prettier, `pnpm build`(앱), `pnpm build:pages`(Pages) — **배포는 안 함** |
-| **`deploy-pages.yml`** | `main` push 만   | `build:pages` 후 **https://janghong-jun.github.io/HybridApp/** 에 배포           |
-
-**둘 다 두는 이유:** CI는 PR에서도 돌아가야 하고, Pages 배포는 `pages: write` 권한·`github-pages` 환경이 따로 필요해서 분리하는 게 일반적입니다. 하나로 합칠 수는 있지만 역할이 섞입니다.
-
-`main`에 push하면 CI와 Deploy가 **동시에** 실행됩니다 (Deploy는 CI 통과를 기다리지 않음). PR에서는 **CI만** 실행됩니다.
-
-## Git
+### 1. 브라우저에서 UI 작업
 
 ```bash
-git init   # 최초 1회
-git add .
-git commit -m "chore: initial hybrid app scaffold"
+pnpm dev
 ```
 
-원격 연결 후 GitHub Actions가 자동 실행됩니다.
+가장 빠릅니다. HMR로 저장 즉시 반영됩니다.
+
+### 2. Android 앱에서 확인
+
+웹을 수정했다면 **빌드 → 앱에 복사**가 필요합니다.
+
+```bash
+pnpm cap:sync            # tsc + vite build + dist → android/.../assets/public
+```
+
+그다음:
+
+- **Android Studio:** `android/` 열기 → 에뮬/실기기 → Run  
+  또는 `pnpm android` (sync 후 Studio 실행)
+- **터미널:** 에뮬 부팅 후 `pnpm android:reinstall` / `pnpm android:install`
+
+| 명령 | 설명 |
+| ---- | ---- |
+| `pnpm cap:sync` | 웹 빌드 + Capacitor 동기화 |
+| `pnpm android` | sync 후 Android Studio 열기 |
+| `pnpm android:reinstall` | sync → (선택) 앱 삭제 → APK 빌드 → `adb install` |
+| `pnpm android:install` | APK만 기기에 설치 (sync 없음) |
+| `pnpm android:apk` | debug APK만 생성 (`android/app/build/outputs/apk/debug/`) |
+
+Studio만 쓸 때: **`cap:sync` → Run**. 화면이 안 바뀌면 에뮬에서 앱 삭제 후 다시 Run.
+
+### 3. GitHub Pages (브라우저 배포)
+
+**https://janghong-jun.github.io/HybridApp/**
+
+앱 번들(`pnpm build`, `base: ./`)과 경로가 달라 **별도 빌드**를 씁니다.
+
+```bash
+pnpm build:pages          # base: /HybridApp/
+```
+
+저장소 **Settings → Pages → Source: GitHub Actions** 후 `main` push 시 `deploy-pages.yml`이 배포합니다.
+
+## 품질 / CI
+
+```bash
+pnpm lint
+pnpm format:check        # *.md 는 Prettier 제외
+pnpm build                 # Capacitor용
+pnpm build:pages           # Pages용
+```
+
+| 워크플로 | 트리거 | 역할 |
+| -------- | ------ | ---- |
+| `ci.yml` | PR, `main` push | lint, format, 앱·Pages 빌드 검증 |
+| `deploy-pages.yml` | `main` push | Pages 배포 |
+
+## 노치 (safe area)
+
+- `index.html`: `viewport-fit=cover`
+- `src/index.css`: `pt-safe`, `pb-safe` 등
+- `android/.../values-v28/styles.xml`: display cutout `shortEdges`
+- `@capacitor/status-bar`: `src/lib/native.ts`
+
+## 환경
+
+- Node **22+**, pnpm
+- **Capacitor 8.7** (CLI 9.x는 Node 24+)
+- Android: JDK는 Studio JBR 등, SDK는 `android/local.properties` (로컬 전용, git 제외)

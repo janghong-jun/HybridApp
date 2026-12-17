@@ -21,6 +21,7 @@
     "cap:sync": "tsc -b && vite build && cap sync",
     "android": "tsc -b && vite build && cap sync && cap open android",
     "android:verify-cutout": "node scripts/verify-no-cutout.mjs",
+    "android:clean": "node scripts/android-reinstall.mjs clean",
     "android:apk": "node scripts/android-reinstall.mjs assemble",
     "android:uninstall": "node scripts/android-reinstall.mjs uninstall",
     "android:install": "node scripts/android-reinstall.mjs install",

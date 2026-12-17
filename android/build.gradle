@@ -7,7 +7,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.7.2'
+        classpath 'com.android.tools.build:gradle:8.13.2'
         classpath 'com.google.gms:google-services:4.4.4'
 
         // NOTE: Do not place your application dependencies here; they belong
@@ -17,10 +17,25 @@ buildscript {
 
 apply from: "variables.gradle"
 
+// Capacitor 8.x 모듈은 project.hasProperty('androidxCoreVersion') 등이 false이면
+// androidx 1.17 / compileSdk 36 기본값을 씁니다. variables.gradle ext만으로는 하위 모듈에 안 넘어갑니다.
+subprojects { sub ->
+    rootProject.ext.properties.each { key, value ->
+        sub.ext.set(key, value)
+    }
+}
+
 allprojects {
     repositories {
         google()
         mavenCentral()
+    }
+    configurations.configureEach {
+        resolutionStrategy {
+            force "androidx.activity:activity:${rootProject.ext.androidxActivityVersion}"
+            force "androidx.core:core:${rootProject.ext.androidxCoreVersion}"
+            force "androidx.core:core-ktx:${rootProject.ext.androidxCoreVersion}"
+        }
     }
 }
 

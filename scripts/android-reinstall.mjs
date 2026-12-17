@@ -248,6 +248,13 @@ function installApkOnDevice() {
 const appId = readAppId()
 const mode = process.argv[2] ?? 'reinstall'
 
+if (mode === 'clean') {
+  requireJava()
+  run(`"${gradlew}" clean`, { cwd: androidDir })
+  console.log('[android-reinstall] Gradle clean 완료')
+  process.exit(0)
+}
+
 if (mode === 'uninstall') {
   if (!ensureDevice()) waitForBoot()
   try {

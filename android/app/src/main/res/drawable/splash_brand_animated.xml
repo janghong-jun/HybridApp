@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/splash_brand_vector">
+    <target
+        android:animation="@anim/splash_ring_arc_draw"
+        android:name="ring_arc" />
+    <target
+        android:animation="@anim/splash_check_draw"
+        android:name="check_mark" />
+</animated-vector>

@@ -7,15 +7,29 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.Gravity;
+import android.view.View;
 import android.view.WindowManager;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.widget.TextView;
 import androidx.activity.OnBackPressedCallback;
+import androidx.core.content.ContextCompat;
+import androidx.core.splashscreen.SplashScreen;
 import androidx.core.view.WindowCompat;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.BridgeWebViewClient;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MainActivity extends BridgeActivity {
+  private static final long MIN_SPLASH_MS = 3_000L;
+  private static final long MAX_SPLASH_MS = 12_000L;
+  private static final long SPLASH_EXIT_FADE_MS = 450L;
+  private static final String TAG = "HybridApp";
+
   private static final long BACK_EXIT_TOAST_MS = 2_000L;
   private static final String BACK_EXIT_MESSAGE = "뒤로가기를 한 번 더 누르면 종료됩니다.";
 
@@ -23,9 +37,79 @@ public class MainActivity extends BridgeActivity {
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
+    long launchTime = System.currentTimeMillis();
+    SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
+    AtomicBoolean keepSplash = new AtomicBoolean(true);
+    splashScreen.setKeepOnScreenCondition(keepSplash::get);
+    splashScreen.setOnExitAnimationListener(splashViewProvider -> {
+      Runnable finish = splashViewProvider::remove;
+      View splashView;
+      try {
+        splashView = splashViewProvider.getView();
+      } catch (RuntimeException e) {
+        Log.w(TAG, "Failed to get splash view; removing it without animation.", e);
+        finish.run();
+        return;
+      }
+
+      if (splashView != null) {
+        splashView
+          .animate()
+          .alpha(0f)
+          .setDuration(SPLASH_EXIT_FADE_MS)
+          .setInterpolator(new AccelerateDecelerateInterpolator())
+          .withEndAction(finish)
+          .start();
+      } else {
+        finish.run();
+      }
+    });
+
     registerPlugin(NotificationSettingsPlugin.class);
     WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
     super.onCreate(savedInstanceState);
+
+    int appBg = ContextCompat.getColor(this, R.color.app_background);
+    if (getBridge() != null && getBridge().getWebView() != null) {
+      getBridge().getWebView().setBackgroundColor(appBg);
+    }
+
+    new Handler(Looper.getMainLooper()).postDelayed(() -> {
+      if (keepSplash.get()) {
+        Log.e(TAG, "WebView did not finish loading before the splash timeout.");
+        keepSplash.set(false);
+      }
+    }, MAX_SPLASH_MS);
+
+    if (getBridge() != null && getBridge().getWebView() != null) {
+      getBridge().setWebViewClient(
+        new BridgeWebViewClient(getBridge()) {
+          @Override
+          public void onPageFinished(WebView view, String url) {
+            super.onPageFinished(view, url);
+            long elapsedTime = System.currentTimeMillis() - launchTime;
+            long remainingTime = Math.max(0L, MIN_SPLASH_MS - elapsedTime);
+            new Handler(Looper.getMainLooper())
+              .postDelayed(() -> keepSplash.set(false), remainingTime);
+          }
+
+          @Override
+          public void onReceivedError(
+            WebView view,
+            WebResourceRequest request,
+            WebResourceError error
+          ) {
+            super.onReceivedError(view, request, error);
+            if (request.isForMainFrame()) {
+              long elapsedTime = System.currentTimeMillis() - launchTime;
+              long remainingTime = Math.max(0L, MIN_SPLASH_MS - elapsedTime);
+              new Handler(Looper.getMainLooper())
+                .postDelayed(() -> keepSplash.set(false), remainingTime);
+            }
+          }
+        }
+      );
+    }
 
     getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
       private final Handler handler = new Handler(Looper.getMainLooper());

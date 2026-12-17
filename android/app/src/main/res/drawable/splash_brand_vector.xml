@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 31+ 스플래시 아이콘 슬롯: 288×288dp, 그래픽은 중앙 108dp 영역(미리보기와 동일) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <group
+        android:translateX="90"
+        android:translateY="90"
+        android:scaleX="4.5"
+        android:scaleY="4.5">
+        <path
+            android:name="ring_track"
+            android:fillColor="@android:color/transparent"
+            android:pathData="M12,3 A9,9 0 1 1 11.99,3"
+            android:strokeColor="#D5D9E0"
+            android:strokeWidth="2" />
+        <path
+            android:name="ring_arc"
+            android:fillColor="@android:color/transparent"
+            android:pathData="M12,3 A9,9 0 1 1 11.99,3"
+            android:strokeColor="#0D9668"
+            android:strokeLineCap="round"
+            android:strokeWidth="2.4" />
+        <path
+            android:name="check_mark"
+            android:fillColor="@android:color/transparent"
+            android:pathData="M8.5,12.5 L10.9,14.9 L15.5,9.9"
+            android:strokeColor="#101418"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="2" />
+    </group>
+</vector>

@@ -131,6 +131,16 @@ Studio: **Build → Clean Project** → Rebuild. 그래도 안 되면 `android/a
 
 Gradle 빌드 JDK: Android Studio **JBR(21+)** 를 우선합니다. 터미널 `JAVA_HOME`이 **JDK 17 등 21 미만**이면 `Unsupported class file major version 69` 같은 오류가 날 수 있으니, `JAVA_HOME`을 끄거나 JDK 21 이상으로 맞추세요. (`android/build.gradle` AGP **8.7.2**, Gradle **9.7.1** — Routine Challenger Android와 동일 계열)
 
+## 런처 아이콘·스플래시 (Routine Challenger와 동일)
+
+Android 리소스는 **Routine Challenger** `apps/capacitor/android` 와 맞춰 두었습니다.
+
+- **런처:** `res/drawable/ic_launcher_*`, `mipmap-anydpi-v26/ic_launcher*.xml` (벡터 적응형 아이콘)
+- **스플래시:** Android 12 `Theme.SplashScreen` + `splash_brand_animated` 등 drawable·anim, `MainActivity`에서 최소 3초·페이드 아웃
+- **알림 작은 아이콘:** `ic_stat_routine_challenger` (`capacitor.config.ts` → `LocalNotifications.smallIcon`)
+
+`cap sync`가 예전 Capacitor 기본 `drawable-*dpi/splash.png` 를 다시 넣을 수 있습니다. 네이티브 스플래시만 쓸 때는 해당 PNG 폴더를 지우고 `:app:clean` 후 다시 빌드하세요. 아이콘 링크 오류가 나면 `:app:clean` 후 `assembleDebug`를 시도합니다.
+
 ## 디스플레이 컷아웃 (노치 미사용)
 
 앱 콘텐츠는 **상태바 아래**에서만 그려지며, 노치·펀치홀 영역으로 확장하지 않습니다.

@@ -15,8 +15,11 @@ const config: CapacitorConfig = {
     allowMixedContent: true,
   },
   plugins: {
+    LocalNotifications: {
+      smallIcon: 'ic_stat_routine_challenger',
+    },
     SplashScreen: {
-      launchAutoHide: true,
+      launchAutoHide: false,
     },
   },
 }

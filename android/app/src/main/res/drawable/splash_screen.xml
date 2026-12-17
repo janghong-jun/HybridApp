@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 31+ 는 중앙 AVD·하단 branding 을 시스템이 그린다. 배경만 두어 로고 이중 표시를 막는다. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/splash_background" />
+</layer-list>
